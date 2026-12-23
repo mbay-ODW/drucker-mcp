@@ -35,6 +35,9 @@ services:
       - OAUTH_ISSUER=https://authelia.${DOMAIN}
       - OIDC_INTROSPECTION_URL=https://authelia.${DOMAIN}/api/oidc/introspection
       - MCP_SERVER_URL=https://drucker-mcp.${DOMAIN}
+      # Optional: weitere Clients, deren Tokens angenommen werden (kommagetrennt).
+      # Leer = nur Tokens des eigenen OIDC_CLIENT_ID.
+      #- OIDC_ALLOWED_CLIENT_IDS=${OIDC_ALLOWED_CLIENT_IDS:-}
     expose:
       - "8000"
     # Routing via Traefik FILE provider (traefik/drucker-mcp.yml), not labels.

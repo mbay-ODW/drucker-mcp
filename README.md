@@ -41,6 +41,10 @@ LibreOffice nötig und das Image würde rund 1 GB groß.
 Die Auth ist **fail-closed**: Ist weder `MCP_API_KEY` noch das OIDC-Tripel gesetzt, startet der
 Server nicht. Die einzige Ausnahme ist `ALLOW_NO_AUTH=true`, gedacht nur für die lokale Entwicklung.
 
+Ein OIDC-Token gilt nur, wenn die Introspection es als aktiv meldet **und** es für den eigenen Client
+(`OIDC_CLIENT_ID`) ausgestellt wurde. Tokens anderer Clients desselben Ausstellers werden mit 401 abgelehnt,
+ebenso Refresh-Tokens. Weitere Clients lassen sich über `OIDC_ALLOWED_CLIENT_IDS` (kommagetrennt) zulassen.
+
 ## Deployment (TrueNAS / Portainer)
 
 1. Den Build-Kontext auf den Host kopieren und dort `sudo docker build -t drucker-mcp:latest .`
